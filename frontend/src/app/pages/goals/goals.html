@@ -1,0 +1,98 @@
+<div class="container-fluid goals-page py-5">
+
+    <h1>Fitness Goals</h1>
+    <p class="text-muted">Manage and track your fitness goals.</p>
+
+    <div class="row g-4 mt-2">
+
+        <div class="col-12 col-xl-8">
+            <section class="card goal-form p-4">
+
+                <h2 class="h4 mb-4">Add New Goal</h2>
+
+                <div class="mb-3">
+                    <label for="title" class="form-label">Goal Name</label>
+
+                    <input id="title" type="text" class="form-control" list="goalOptions" #goalTitle
+                        (input)="goalName.set(goalTitle.value); onGoalChange(goalTitle.value)"
+                        placeholder="Choose or write a goal">
+
+                    <datalist id="goalOptions">
+                        <option value="Running"></option>
+                        <option value="Walking"></option>
+                        <option value="Cycling"></option>
+                        <option value="Strength Training"></option>
+                        <option value="Stretching"></option>
+                    </datalist>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-sm-6">
+                        <label for="targetValue" class="form-label">Target Value</label>
+                        <input id="targetValue" type="number" class="form-control" placeholder="e.g. 5" min="0"
+                            #valueInput
+                            (input)="targetValue.set(valueInput.value === '' ? null : valueInput.valueAsNumber)">
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label for="unit" class="form-label">Unit</label>
+                        <select id="unit" class="form-select" #unitSelect [value]="selectedUnit()"
+                            (change)="selectedUnit.set(unitSelect.value)">
+                            <option value="km">km</option>
+                            <option value="minutes">minutes</option>
+                            <option value="reps">reps</option>
+                            <option value="kg">kg</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="targetDate" class="form-label">Target Date</label>
+                    <input id="targetDate" type="date" class="form-control" #dateInput
+                        (input)="targetDate.set(dateInput.value)">
+                </div>
+
+                <div>
+                    <button type="button" class="btn goal-button" (click)="saveGoal()">
+                        Add Goal
+                    </button>
+
+                    @if (message()) {
+                    <p class="mt-3 mb-0">{{ message() }}</p>
+                    }
+                </div>
+
+            </section>
+        </div>
+
+        <div class="col-12 col-xl-4">
+            <section class="card examples-card p-4">
+
+                <h2 class="h5 mb-3">Goal Ideas</h2>
+                <p class="text-muted small">Need inspiration? Try one of these.</p>
+
+                <div class="example-item">
+                    <strong>Run 5K</strong>
+                    <span>5 km</span>
+                </div>
+
+                <div class="example-item">
+                    <strong>Daily Walking</strong>
+                    <span>3 km</span>
+                </div>
+
+                <div class="example-item">
+                    <strong>Stretching</strong>
+                    <span>15 minutes</span>
+                </div>
+
+                <div class="example-item">
+                    <strong>Push-ups</strong>
+                    <span>20 reps</span>
+                </div>
+
+            </section>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,38 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f5f7fa;
+  color: #243b53;
+}
+
+.app-header {
+  background: #ffffff;
+  border-bottom: 1px solid #dce4e9;
+}
+
+.app-header .navbar-brand {
+  color: #0f766e;
+  font-weight: 700;
+}
+
+.app-sidebar {
+  background: #eaf1f4;
+  color: #243b53;
+  border-right: 1px solid #dce4e9;
+}
+
+.app-sidebar .nav-link {
+  color: #334e68;
+  border-radius: 10px;
+}
+
+.app-sidebar .nav-link:hover {
+  background: #d5e8e6;
+  color: #0f766e;
+}
+
+@media (min-width: 768px) {
+  .app-sidebar {
+    min-height: calc(100vh - 56px);
+  }
+}

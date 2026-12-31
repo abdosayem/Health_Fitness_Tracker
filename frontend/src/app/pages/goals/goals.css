@@ -1,0 +1,49 @@
+.goals-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1 {
+  color: #17324d;
+}
+
+.goal-form,
+.examples-card {
+  border: 1px solid #dce4e9;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.form-control,
+.form-select {
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.goal-button {
+  background: #0f766e;
+  color: white;
+  border-radius: 10px;
+  padding: 10px 24px;
+}
+
+.goal-button:disabled {
+  background: #0f766e;
+  color: white;
+  opacity: 0.65;
+}
+
+.example-item {
+  display: flex;
+  flex-direction: column;
+  background: #eff7f5;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  color: #17324d;
+}
+
+.example-item span {
+  color: #0f766e;
+  font-size: 0.9rem;
+}

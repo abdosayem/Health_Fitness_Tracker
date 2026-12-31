@@ -12,4 +12,7 @@ public interface AppUserRepository
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select u from AppUser u where u.id = :id")
     Optional<AppUser> findByIdForUpdate(@Param("id") Long id);
+
+    boolean existsByEmail(String email);
+    Optional<AppUser> findByEmail(String email);
 }

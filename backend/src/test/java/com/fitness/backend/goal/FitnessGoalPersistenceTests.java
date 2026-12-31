@@ -24,11 +24,11 @@ class FitnessGoalPersistenceTests {
 
     @Test
     void shouldSaveGoalForUser() {
-        AppUser user = userRepository.save(new AppUser("Demo User"));
+        AppUser user = userRepository.save(
+                new AppUser("Demo User", "demo@test.com", "test-hash"));
 
         FitnessGoalRequest request = new FitnessGoalRequest(
-                "Running", 5, 2, "km", LocalDate.now().plusMonths(1)
-        );
+                "Running", 5, 2, "km", LocalDate.now().plusMonths(1));
 
         FitnessGoalResponse goal = goalService.createGoal(request, user);
 
@@ -39,7 +39,8 @@ class FitnessGoalPersistenceTests {
 
     @Test
     void shouldRejectDuplicateButAllowDifferentDetails() {
-        AppUser user = userRepository.save(new AppUser("Duplicate Test"));
+        AppUser user = userRepository.save(
+                new AppUser("Duplicate Test", "duplicate@test.com", "test-hash"));
         LocalDate date = LocalDate.now().plusMonths(1);
         FitnessGoalRequest original = new FitnessGoalRequest("Running", 5, 0, "km", date);
         goalService.createGoal(original, user);

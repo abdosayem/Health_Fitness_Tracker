@@ -43,4 +43,15 @@ public class FitnessGoalController {
 
         return service.createGoal(request, user);
     }
+
+    @GetMapping
+    public List<FitnessGoalResponse> getGoals(
+            @RequestParam Long userId) {
+
+        AppUser user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "User not found"));
+
+        return service.getGoalsForUser(user);
+    }
 }

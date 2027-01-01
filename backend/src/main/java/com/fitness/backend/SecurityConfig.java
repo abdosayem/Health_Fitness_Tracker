@@ -26,6 +26,7 @@ public class SecurityConfig {
             throws Exception {
 
         http
+                .cors(cors -> {})
                 // Disable CSRF for REST API
                 .csrf(csrf -> csrf.disable())
 

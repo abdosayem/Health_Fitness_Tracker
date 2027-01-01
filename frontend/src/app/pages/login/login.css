@@ -1,0 +1,75 @@
+:host {
+  display: block;
+}
+
+.login-page {
+  min-height: calc(100dvh - 56px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #f5f7fa;
+}
+
+.login-card {
+  width: min(100%, 440px);
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #dce4e9;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(36, 59, 83, 0.08);
+}
+
+.login-card h2 {
+  color: #17324d;
+  font-weight: 700;
+}
+
+.form-label {
+  color: #334e68;
+  font-weight: 500;
+}
+
+.form-control {
+  padding: 12px 14px;
+  border: 1px solid #dce4e9;
+  border-radius: 10px;
+}
+
+.form-control:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+}
+
+.login-button {
+  padding: 12px;
+  background: #0f766e;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.login-button:hover {
+  background: #115e59;
+  color: #ffffff;
+}
+
+.register-link {
+  color: #0f766e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 16px;
+  }
+
+  .login-card {
+    padding: 24px;
+  }
+}

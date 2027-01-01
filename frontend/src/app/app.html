@@ -1,6 +1,14 @@
+@if (showLayout) {
 <nav class="navbar app-header">
   <div class="container-fluid px-4">
     <span class="navbar-brand">Fitness Tracker</span>
+
+    <button
+      type="button"
+      class="btn logout-button"
+      (click)="logout()">
+      Logout
+    </button>
   </div>
 </nav>
 
@@ -26,3 +34,6 @@
 
   </div>
 </div>
+} @else {
+<router-outlet></router-outlet>
+}

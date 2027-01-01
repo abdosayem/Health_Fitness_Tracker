@@ -1,3 +1,4 @@
+
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import type {
@@ -17,17 +18,17 @@ export class FitnessGoal {
             request
         );
     }
-    
-   // createGoal(request: FitnessGoalRequest) {
-   //     return this.http.post<FitnessGoalResponse>(
-  //          'http://localhost:8080/api/goals',
-   //         request
-  //      );
-   // }
-   createGoal(request: FitnessGoalRequest, userId: number) {
-  return this.http.post<FitnessGoalResponse>(
-    `http://localhost:8080/api/goals?userId=${userId}`,
-    request
-  );
-}
+
+    createGoal(request: FitnessGoalRequest) {
+        return this.http.post<FitnessGoalResponse>(
+            'http://localhost:8080/api/goals',
+            request
+        );
+    }
+
+    getGoals() {
+        return this.http.get<FitnessGoalResponse[]>(
+            'http://localhost:8080/api/goals'
+        );
+    }
 }

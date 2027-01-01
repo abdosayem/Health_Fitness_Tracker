@@ -1,11 +1,13 @@
+
 package com.fitness.backend.goal;
 
 import com.fitness.backend.user.AppUser;
 import com.fitness.backend.user.AppUserRepository;
+import java.security.Principal;
 import java.util.List;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
-import org.springframework.http.HttpStatus;
 
 @RestController
 @RequestMapping("/api/goals")
@@ -35,23 +37,25 @@ public class FitnessGoalController {
     @PostMapping
     public FitnessGoalResponse createGoal(
             @RequestBody FitnessGoalRequest request,
-            @RequestParam Long userId) {
+            Principal principal) {
 
-        AppUser user = userRepository.findById(userId)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "User not found"));
+        AppUser user = getCurrentUser(principal);
 
         return service.createGoal(request, user);
     }
 
     @GetMapping
     public List<FitnessGoalResponse> getGoals(
-            @RequestParam Long userId) {
+            Principal principal) {
 
-        AppUser user = userRepository.findById(userId)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "User not found"));
+        AppUser user = getCurrentUser(principal);
 
         return service.getGoalsForUser(user);
+    }
+
+    private AppUser getCurrentUser(Principal principal) {
+        return userRepository.findByEmail(principal.getName())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "User not found"));
     }
 }

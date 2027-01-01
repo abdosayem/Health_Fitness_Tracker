@@ -36,3 +36,18 @@
     min-height: calc(100vh - 56px);
   }
 }
+.logout-button {
+  color: #b45353;
+  background: #fff7f7;
+  border: 1px solid #e6caca;
+  border-radius: 10px;
+  padding: 8px 20px;
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.logout-button:hover {
+  background: #b45353;
+  border-color: #b45353;
+  color: #ffffff;
+}

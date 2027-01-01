@@ -1,14 +1,19 @@
-import { Component, signal } from '@angular/core';
-import type { FitnessGoalRequest } from '../../models/fitness-goal';
-import { inject } from '@angular/core';
+
+import { Component, signal, inject, OnInit } from '@angular/core';
+import type {
+  FitnessGoalRequest,
+  FitnessGoalResponse
+} from '../../models/fitness-goal';
 import { FitnessGoal } from '../../services/fitness-goal';
+
 @Component({
   imports: [],
   selector: 'app-goals',
   styleUrl: './goals.css',
   templateUrl: './goals.html',
 })
-export class Goals {
+export class Goals implements OnInit {
+
   protected readonly selectedUnit = signal('km');
 
   protected readonly goalName = signal('');
@@ -19,6 +24,23 @@ export class Goals {
 
   protected readonly message = signal('');
 
+  protected readonly goals = signal<FitnessGoalResponse[]>([]);
+
+  ngOnInit(): void {
+    this.loadGoals();
+  }
+
+  protected loadGoals(): void {
+    this.goalService.getGoals().subscribe({
+      next: (response) => {
+        this.goals.set(response);
+      },
+      error: () => {
+        this.message.set('Could not load your goals.');
+      }
+    });
+  }
+
   protected saveGoal(): void {
     const request = this.buildGoalRequest();
 
@@ -27,9 +49,14 @@ export class Goals {
       return;
     }
 
-    this.goalService.createGoal(request, 2).subscribe({
-      next: () => {
+    this.goalService.createGoal(request).subscribe({
+      next: (response) => {
         this.message.set('Goal saved successfully.');
+        this.goals.update(currentGoals => [...currentGoals, response]);
+
+        this.goalName.set('');
+        this.targetValue.set(null);
+        this.targetDate.set('');
       },
       error: (error) => {
         this.message.set(error.status === 409
@@ -66,13 +93,13 @@ export class Goals {
       stretching: 'minutes'
     };
 
-
     const unit = units[value.trim().toLowerCase()];
 
     if (unit) {
       this.selectedUnit.set(unit);
     }
   }
+
   protected buildGoalRequest(): FitnessGoalRequest | null {
     const title = this.goalName().trim();
     const value = this.targetValue();

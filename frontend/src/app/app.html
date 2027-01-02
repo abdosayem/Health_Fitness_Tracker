@@ -1,4 +1,4 @@
-@if (showLayout) {
+@if (showLayout()) {
 <nav class="navbar app-header">
   <div class="container-fluid px-4">
     <span class="navbar-brand">Fitness Tracker</span>
@@ -24,6 +24,12 @@
         </a>
         <a class="nav-link" routerLink="/goals">
           Fitness Goals
+        </a>
+        <a class="nav-link" routerLink="/workouts">
+          Workouts
+        </a>
+        <a class="nav-link" routerLink="/meals">
+          Meals
         </a>
       </nav>
     </aside>

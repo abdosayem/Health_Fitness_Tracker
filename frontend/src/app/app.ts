@@ -1,7 +1,8 @@
 
-import { Component, signal, inject } from '@angular/core';
-import { RouterLink, RouterOutlet, Router } from '@angular/router';
+import { Component, signal, inject, computed } from '@angular/core';
+import { RouterLink, RouterOutlet, Router, NavigationEnd } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { filter, map } from 'rxjs';
 import { Hello } from './services/hello';
 
 @Component({
@@ -15,9 +16,20 @@ export class App {
 
   private readonly router = inject(Router);
 
-  protected get showLayout(): boolean {
-    return !['/register', '/login'].includes(this.router.url);
-  }
+  private readonly currentUrl = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map((event) => (event as NavigationEnd).urlAfterRedirects)
+    ),
+    { initialValue: this.router.url }
+  );
+
+  protected readonly showLayout = computed(() => {
+    const url = this.currentUrl();
+
+    return !url.startsWith('/login') &&
+           !url.startsWith('/register');
+  });
 
   protected readonly helloMessage = toSignal(
     inject(Hello).getHello(),

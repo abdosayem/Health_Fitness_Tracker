@@ -2,6 +2,8 @@ import { Routes } from '@angular/router';
 
 import { Dashboard } from './pages/dashboard/dashboard';
 import { Goals } from './pages/goals/goals';
+import { Workouts } from './pages/workouts/workouts';
+import { Meals } from './pages/meals/meals';
 import { Register } from './pages/register/register';
 import { Login } from './pages/login/login';
 
@@ -25,6 +27,14 @@ export const routes: Routes = [
     path: 'goals',
     component: Goals,
     canActivate: [authGuard]
+  },
+  {
+    path: 'workouts',
+    component: Workouts
+  },
+  {
+    path: 'meals',
+    component: Meals
   },
   {
     path: '',

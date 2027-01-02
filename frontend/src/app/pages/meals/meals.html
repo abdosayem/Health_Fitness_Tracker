@@ -1,0 +1,81 @@
+<div class="module-page container-fluid py-5">
+  <h1>Meals</h1>
+  <p class="text-muted">Track your meals and review your history.</p>
+
+  <section class="card entry-form p-4 mt-4">
+    <h2 class="h4 mb-4">Add Meal</h2>
+    <form #entryForm="ngForm" (ngSubmit)="save()">
+      <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label for="mealName" class="form-label">Meal Name</label>
+            <input id="mealName" name="mealName" [(ngModel)]="form.mealName" required type="text" class="form-control" maxlength="120">
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="mealType" class="form-label">Meal Type</label>
+            <select id="mealType" name="mealType" [(ngModel)]="form.mealType" required class="form-select">
+              <option value="BREAKFAST">Breakfast</option>
+              <option value="LUNCH">Lunch</option>
+              <option value="DINNER">Dinner</option>
+              <option value="SNACK">Snack</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="calories" class="form-label">Calories</label>
+            <input id="calories" name="calories" [(ngModel)]="form.calories" required type="number" class="form-control" min="0" step="1">
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="protein" class="form-label">Protein (g)</label>
+            <input id="protein" name="protein" [(ngModel)]="form.protein" required type="number" class="form-control" min="0" step="0.01">
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="carbohydrates" class="form-label">Carbohydrates (g)</label>
+            <input id="carbohydrates" name="carbohydrates" [(ngModel)]="form.carbohydrates" required type="number" class="form-control" min="0" step="0.01">
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="fats" class="form-label">Fats (g)</label>
+            <input id="fats" name="fats" [(ngModel)]="form.fats" required type="number" class="form-control" min="0" step="0.01">
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="mealDate" class="form-label">Meal Date</label>
+            <input id="mealDate" name="mealDate" [(ngModel)]="form.mealDate" required type="date" class="form-control">
+          </div>
+          <div class="col-12">
+            <label for="notes" class="form-label">Notes</label>
+            <textarea id="notes" name="notes" [(ngModel)]="form.notes" class="form-control" rows="3" maxlength="1000"></textarea>
+          </div>
+      </div>
+      <button type="submit" class="btn module-button mt-4"
+              [disabled]="entryForm.invalid || saving()">Save Meal</button>
+      @if (message()) {
+        <p class="mt-3 mb-0" role="status">{{ message() }}</p>
+      }
+    </form>
+  </section>
+
+  <section class="history-panel mt-4">
+    <h2 class="h4 mb-3">My Meals</h2>
+    @if (loading()) {
+      <p class="text-muted">Loading meals…</p>
+    } @else if (loadError()) {
+      <p class="text-muted" role="status">{{ loadError() }}</p>
+    } @else if (items().length === 0) {
+      <p class="empty-state">No meals recorded yet.</p>
+    } @else {
+      <div class="row g-3">
+        @for (item of items(); track item.id) {
+          <div class="col-12 col-md-6 col-xl-4">
+            <article class="history-item h-100">
+              <h3 class="h5">{{ item.mealName }}</h3>
+              <p class="mb-2">{{ item.mealType }} · {{ item.calories }} kcal</p>
+              <p class="mb-2">Protein {{ item.protein }} g · Carbs {{ item.carbohydrates }} g · Fat {{ item.fats }} g</p>
+              @if (item.notes) {
+                <p class="mb-2">{{ item.notes }}</p>
+              }
+              <div class="item-date">{{ item.mealDate }}</div>
+            </article>
+          </div>
+        }
+      </div>
+    }
+  </section>
+</div>
